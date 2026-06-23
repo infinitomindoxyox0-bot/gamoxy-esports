@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Esports Pro</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder loaded by main.js -->
+  <div id="header-placeholder"></div>
+
+  <!-- Contact Form Layout Wrapper -->
+  <main style="padding: 40px 0; min-height: 80vh;">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <div style="margin-bottom: 40px; text-align: center;">
+        <h1 style="font-size: 2.5rem; color: var(--text-main);">CONTACT PLATFORM SUPPORT</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 5px auto 0;">Have queries about payments, custom matches, or partnerships? Reach out to our team.</p>
+      </div>
+
+      <!-- Split details layout grid -->
+      <section style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start;">
+        
+        <!-- Left: Quick info cards -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="card" style="border-left: 4px solid var(--primary);">
+            <h4 style="font-size: 1rem; color: var(--primary); margin-bottom: 5px;">EMAIL SUPPORT</h4>
+            <p style="font-size: 0.95rem; color: var(--text-main);">support@esportspro.com</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Average turnaround response: 4-8 hours.</p>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--accent);">
+            <h4 style="font-size: 1rem; color: var(--accent); margin-bottom: 5px;">WHATSAPP HELPLINE</h4>
+            <p style="font-size: 0.95rem; color: var(--text-main);">+91 98765 43210</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Chat operational hours: 10:00 AM to 10:00 PM.</p>
+          </div>
+        </div>
+
+        <!-- Right: Inquiry Form Card -->
+        <div class="card">
+          <h3 style="margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 12px;">Submit Message Inquiry</h3>
+          
+          <form id="contact-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="name@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" id="contact-subject" class="form-input" placeholder="e.g. Deposit validation pending" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Detailed Message</label>
+              <textarea id="contact-message" class="form-input" rows="5" style="resize: none;" placeholder="Explain your issue or business inquiry in detail here..." required></textarea>
+            </div>
+
+            <button type="submit" id="contact-submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 10px;">
+              <span id="btn-text">Transmit Message</span>
+              <span id="btn-loader" class="spinner" style="display: none;"></span>
+            </button>
+          </form>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder loaded by main.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Firebase Configuration & Base Scripts -->
+  <script type="module" src="/assets/js/firebase-config.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+
+  <!-- Contact Form execution Controller -->
+  <script type="module">
+    import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!window.db) {
+          window.showToast("Database is currently sync routing. Try again in a moment.", "info");
+          return;
+        }
+
+        const btn = document.getElementById("contact-submit");
+        const text = btn.querySelector("#btn-text");
+        const loader = btn.querySelector("#btn-loader");
+
+        // UI processing locks
+        btn.disabled = true;
+        text.style.display = "none";
+        loader.style.display = "inline-block";
+
+        const name = document.getElementById("contact-name").value.trim();
+        const email = document.getElementById("contact-email").value.trim();
+        const subject = document.getElementById("contact-subject").value.trim();
+        const message = document.getElementById("contact-message").value.trim();
+
+        try {
+          // Record message document to Firestore
+          await addDoc(collection(window.db, "contacts"), {
+            name,
+            email,
+            subject,
+            message,
+            createdAt: new Date().toISOString()
+          });
+
+          window.showToast("Your inquiry message was transmitted successfully. Check inbox shortly.", "success");
+          contactForm.reset();
+
+        } catch (error) {
+          console.error("Transmission error: ", error);
+          window.showToast("Submission failed: " + error.message, "error");
+        } finally {
+          btn.disabled = false;
+          text.style.display = "inline";
+          loader.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

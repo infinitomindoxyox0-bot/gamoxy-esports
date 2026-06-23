@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esports Pro - Free Fire Tournament Platform</title>
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder loaded by main.js -->
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: linear-gradient(rgba(8, 11, 16, 0.7), rgba(8, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover; padding: 100px 0 80px; text-align: center; border-bottom: 1px solid var(--border-color);">
+    <div class="container" style="max-width: 800px;">
+      <span class="badge badge-live" style="margin-bottom: 15px; font-size: 0.85rem; letter-spacing: 2px;">DAILY ESPORTS TOURNAMENTS</span>
+      <h1 style="font-size: 3rem; margin-bottom: 20px; line-height: 1.1; font-weight: 900; background: linear-gradient(135deg, #fff, #8b9bb4); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">DOMINATE THE BATTLEFIELD</h1>
+      <p style="font-size: 1.15rem; margin-bottom: 30px; color: var(--text-muted);">
+        Participate in premium Free Fire custom matches, showcase your tactical skills, accumulate top finishes, and claim your share of real cash prize pools every single day.
+      </p>
+      <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <a href="/tournaments.html" class="btn btn-primary">Join Tournament</a>
+        <a href="/signup.html" class="btn btn-secondary">Create Account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Slider Section -->
+  <section class="banners" style="padding: 40px 0;">
+    <div class="container">
+      <div class="slider-wrapper" style="position: relative; overflow: hidden; border-radius: var(--radius-lg); height: 350px; border: 1px solid var(--border-color); box-shadow: var(--shadow);">
+        <!-- Slide 1 -->
+        <div class="slide active" style="position: absolute; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover; display: flex; align-items: center; padding: 40px; transition: opacity 0.5s ease-in-out;">
+          <div style="max-width: 500px;">
+            <h2 style="color: var(--accent); margin-bottom: 10px;">GRAND CHAMPIONSHIPS</h2>
+            <p style="color: var(--text-main); font-weight: 500; font-size: 1.1rem; margin-bottom: 15px;">Squad Showdown with a massive prize pool. Registration ends soon.</p>
+            <a href="/tournaments.html" class="btn btn-accent">Explore Match</a>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide" style="position: absolute; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover; display: flex; align-items: center; padding: 40px; transition: opacity 0.5s ease-in-out; opacity: 0;">
+          <div style="max-width: 500px;">
+            <h2 style="color: var(--primary); margin-bottom: 10px;">FREE ENTRY BATTLES</h2>
+            <p style="color: var(--text-main); font-weight: 500; font-size: 1.1rem; margin-bottom: 15px;">Zero entry fees, absolute thrill. Ideal for new competitive squads.</p>
+            <a href="/tournaments.html" class="btn btn-primary">Join For Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Live Metrics Section -->
+  <section class="stats" style="padding: 40px 0; background: var(--bg-surface); border-y: 1px solid var(--border-color);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center;">
+      <div class="stat-card">
+        <h3 style="font-size: 2rem; color: var(--primary); font-family: var(--font-display);" id="stat-matches">120+</h3>
+        <p style="font-family: var(--font-sub); text-transform: uppercase; font-weight: 600;">Active Matches</p>
+      </div>
+      <div class="stat-card">
+        <h3 style="font-size: 2rem; color: var(--accent); font-family: var(--font-display);" id="stat-payout">₹5,00,000+</h3>
+        <p style="font-family: var(--font-sub); text-transform: uppercase; font-weight: 600;">Total Payouts</p>
+      </div>
+      <div class="stat-card">
+        <h3 style="font-size: 2rem; color: var(--success); font-family: var(--font-display);" id="stat-players">15,000+</h3>
+        <p style="font-family: var(--font-sub); text-transform: uppercase; font-weight: 600;">Registered Gamers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Tournaments Feed Section -->
+  <section class="tournaments-feed" style="padding: 60px 0;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2 style="border-left: 4px solid var(--primary); padding-left: 15px;">Tournaments</h2>
+        <a href="/tournaments.html" style="color: var(--primary); font-family: var(--font-sub); font-weight: 700; text-transform: uppercase;">View All Matches &rarr;</a>
+      </div>
+      <!-- Tournaments Grid dynamic list container -->
+      <div id="tournaments-home-grid" class="tournaments-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+        <!-- Loading Placeholder state -->
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Syncing matches dynamically from esports ledger...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community News & FAQs section -->
+  <section class="news-and-info" style="padding: 60px 0; background: rgba(18, 24, 36, 0.4); border-top: 1px solid var(--border-color);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;">
+      
+      <!-- News Feed Column -->
+      <div class="news-column">
+        <h3 style="margin-bottom: 25px; border-left: 4px solid var(--accent); padding-left: 12px;">News & Rules</h3>
+        <div class="card" style="margin-bottom: 20px;">
+          <h4 style="font-size: 1.1rem; color: var(--primary);">Fairplay & Anti-Cheat System</h4>
+          <p style="font-size: 0.9rem; margin-top: 5px;">We deploy advanced logs tracking to keep matches clean. Emulators and hack software are permanently banned. Clean lobbies only.</p>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 1.1rem; color: var(--accent);">How to Join Custom Lobbies?</h4>
+          <p style="font-size: 0.9rem; margin-top: 5px;">Once successfully registered in a tournament, the Lobby Room ID and Password will display on the Match Details page exactly 15 minutes before setup.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Section Column -->
+      <div class="faq-column">
+        <h3 style="margin-bottom: 25px; border-left: 4px solid var(--primary); padding-left: 12px;">Helpful FAQ</h3>
+        <div class="card" style="margin-bottom: 15px;">
+          <p style="font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; color: var(--text-main);">How do I receive my prize money?</p>
+          <p style="font-size: 0.9rem; margin-top: 5px;">All tournament winnings are immediately sent straight to your on-platform platform Wallet. You can withdraw anytime into your personal UPI/Bank Account.</p>
+        </div>
+        <div class="card">
+          <p style="font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; color: var(--text-main);">Can I participate with a companion/duo?</p>
+          <p style="font-size: 0.9rem; margin-top: 5px;">Yes, we actively organize Solo, Duo, and Squad battles. Make sure all players fill in exact IGN details upon entering the system.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Placeholder loaded by main.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Firebase Configuration & Base Scripts initialization -->
+  <script type="module" src="/assets/js/firebase-config.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+  
+  <!-- Index Page JavaScript - Slider Control & Dynamic Matches Feed -->
+  <script type="module">
+    import { collection, query, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Simple Slider Script
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    if (slides.length > 0) {
+      setInterval(() => {
+        slides[currentSlide].style.opacity = 0;
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].style.opacity = 1;
+      }, 5000);
+    }
+
+    // Dynamic Loader for Featured Tournaments
+    async function loadFeaturedTournaments() {
+      // Check database initialization state
+      if (!window.db) {
+        setTimeout(loadFeaturedTournaments, 250);
+        return;
+      }
+
+      const grid = document.getElementById("tournaments-home-grid");
+      try {
+        const q = query(collection(window.db, "tournaments"), limit(3));
+        const querySnapshot = await getDocs(q);
+        
+        if (querySnapshot.empty) {
+          grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+              <p style="color: var(--text-muted); font-size: 1.1rem;">No tournaments are active right now. Please check back later!</p>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = ""; // Empty loader content
+
+        querySnapshot.forEach((doc) => {
+          const match = doc.data();
+          const matchId = doc.id;
+          
+          const title = match.title || "Custom Battle";
+          const gameMode = match.gameMode || "SOLO";
+          const type = match.type || "FREE";
+          const entryFee = match.entryFee || 0;
+          const map = match.map || "BERMUDA";
+          const status = match.status || "upcoming";
+          const totalSlots = match.totalSlots || 48;
+          const joinedSlots = match.joinedPlayers ? match.joinedPlayers.length : 0;
+          const startTime = match.startTime ? new Date(match.startTime).toLocaleString() : "TBD";
+          const prizePool = match.prizePool || 0;
+
+          // Compute Dynamic badges
+          let badgeHTML = `<span class="badge badge-upcoming">Upcoming</span>`;
+          if (status === "live") badgeHTML = `<span class="badge badge-live">Live</span>`;
+          if (status === "completed") badgeHTML = `<span class="badge badge-completed">Completed</span>`;
+
+          const matchCard = `
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                  <span style="font-family: var(--font-sub); font-weight: 700; color: var(--primary); letter-spacing: 1px;">${gameMode} MATCH</span>
+                  ${badgeHTML}
+                </div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${title}</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-muted);">MAP: ${map} | START: ${startTime}</p>
+                
+                <!-- Progress bar for slots -->
+                <div style="margin-bottom: 15px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-family: var(--font-sub); font-weight: 600; margin-bottom: 4px;">
+                    <span>SLOTS FILLED</span>
+                    <span>${joinedSlots}/${totalSlots} Players</span>
+                  </div>
+                  <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                    <div style="width: ${(joinedSlots / totalSlots) * 100}%; height: 100%; background: var(--primary);"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Metrics & CTA -->
+              <div style="border-top: 1px solid var(--border-color); padding-top: 15px; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <p style="font-size: 0.75rem; text-transform: uppercase; font-family: var(--font-sub); font-weight: 600;">Prize Pool</p>
+                  <p style="font-size: 1.2rem; color: var(--accent); font-weight: 700;">₹${prizePool}</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.75rem; text-transform: uppercase; font-family: var(--font-sub); font-weight: 600; text-align: right;">Entry Fee</p>
+                  <p style="font-size: 1.2rem; font-weight: 700; text-align: right;">${entryFee > 0 ? "₹" + entryFee : "FREE"}</p>
+                </div>
+              </div>
+              <a href="/tournament-details.html?id=${matchId}" class="btn btn-primary" style="margin-top: 15px; width: 100%;">View Details</a>
+            </div>
+          `;
+          grid.innerHTML += matchCard;
+        });
+
+      } catch (error) {
+        console.error("Failed loading active matches:", error);
+        grid.innerHTML = `<p style="text-align: center; color: var(--danger); grid-column:1/-1;">Error linking tournaments: ${error.message}</p>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(loadFeaturedTournaments, 500);
+    });
+  </script>
+</body>
+</html>

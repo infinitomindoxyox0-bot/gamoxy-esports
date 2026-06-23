@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournaments - Esports Pro</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder loaded by main.js -->
+  <div id="header-placeholder"></div>
+
+  <!-- Main Tournaments Listing -->
+  <main style="padding: 40px 0; min-height: 80vh;">
+    <div class="container">
+      
+      <!-- Page Title & Header -->
+      <div style="margin-bottom: 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <div>
+          <h1 style="font-size: 2.2rem; border-left: 5px solid var(--primary); padding-left: 15px;">TOURNAMENT ROOMS</h1>
+          <p style="color: var(--text-muted); margin-top: 5px;">Discover custom rooms, join matches, and claim cash prize pools.</p>
+        </div>
+      </div>
+
+      <!-- Filters & Sorting Control Panel -->
+      <section class="card" style="margin-bottom: 40px; padding: 20px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; justify-content: space-between; border-color: rgba(255,255,255,0.04);">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; flex: 1;">
+          <!-- Format Filter Dropdown -->
+          <div style="min-width: 150px;">
+            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 6px;">Game Mode Format</label>
+            <select id="filter-format" class="form-input" style="background: var(--bg-dark); padding: 10px;">
+              <option value="ALL">All Modes</option>
+              <option value="SOLO">Solo Format</option>
+              <option value="DUO">Duo Format</option>
+              <option value="SQUAD">Squad Format</option>
+            </select>
+          </div>
+
+          <!-- Fee Filter Dropdown -->
+          <div style="min-width: 150px;">
+            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 6px;">Entry Structure</label>
+            <select id="filter-fee" class="form-input" style="background: var(--bg-dark); padding: 10px;">
+              <option value="ALL">All Entry Fees</option>
+              <option value="FREE">Free Matches</option>
+              <option value="PAID">Paid Rooms</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="reset-filters" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.9rem;">Reset Filters</button>
+      </section>
+
+      <!-- Grid list loader output container -->
+      <div id="tournaments-feed-grid" class="tournaments-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+        <!-- Loading State -->
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">
+          Polling live esports match registries...
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder loaded by main.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Firebase Configuration & Base Scripts -->
+  <script type="module" src="/assets/js/firebase-config.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+
+  <!-- Tournaments Retrieval Script -->
+  <script type="module">
+    import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    let tournamentsCache = [];
+
+    async function loadTournamentsFeed() {
+      if (!window.db) {
+        setTimeout(loadTournamentsFeed, 200);
+        return;
+      }
+
+      const grid = document.getElementById("tournaments-feed-grid");
+
+      try {
+        const q = query(collection(window.db, "tournaments"), orderBy("startTime", "asc"));
+        const snapshot = await getDocs(q);
+        
+        tournamentsCache = [];
+        snapshot.forEach((docSnap) => {
+          tournamentsCache.push({
+            id: docSnap.id,
+            ...docSnap.data()
+          });
+        });
+
+        renderTournamentsGrid(tournamentsCache);
+
+      } catch (error) {
+        console.error("Failed downloading active list: ", error);
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--danger);">Failed to retrieve match rooms: ${error.message}</p>`;
+      }
+    }
+
+    // Dynamic Render helper
+    function renderTournamentsGrid(list) {
+      const grid = document.getElementById("tournaments-feed-grid");
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 50px; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+            <p style="color: var(--text-muted); font-size: 1.1rem;">No match rooms fit your filter selections.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      list.forEach((match) => {
+        const totalSlots = match.totalSlots || 48;
+        const joinedSlots = match.joinedPlayers ? match.joinedPlayers.length : 0;
+        const startTime = match.startTime ? new Date(match.startTime).toLocaleString() : "TBD";
+        const entryFee = match.entryFee || 0;
+
+        let badgeHTML = `<span class="badge badge-upcoming">Upcoming</span>`;
+        if (match.status === "live") badgeHTML = `<span class="badge badge-live">Live</span>`;
+        if (match.status === "completed") badgeHTML = `<span class="badge badge-completed">Completed</span>`;
+
+        const matchCard = `
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span style="font-family: var(--font-sub); font-weight: 700; color: var(--primary); letter-spacing: 1px;">${match.gameMode} MATCH</span>
+                ${badgeHTML}
+              </div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${match.title}</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-muted);">MAP: ${match.map || "BERMUDA"} | SCHEDULED: ${startTime}</p>
+              
+              <!-- Slots Progress bar -->
+              <div style="margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-family: var(--font-sub); font-weight: 600; margin-bottom: 4px;">
+                  <span>SLOTS REGISTERED</span>
+                  <span>${joinedSlots}/${totalSlots} Slots</span>
+                </div>
+                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: ${(joinedSlots / totalSlots) * 100}%; height: 100%; background: var(--primary);"></div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Details metrics footer -->
+            <div style="border-top: 1px solid var(--border-color); padding-top: 15px; display: flex; align-items: center; justify-content: space-between;">
+              <div>
+                <p style="font-size: 0.75rem; text-transform: uppercase; font-family: var(--font-sub); font-weight: 600;">Prize Pool</p>
+                <p style="font-size: 1.2rem; color: var(--accent); font-weight: 700;">₹${match.prizePool || 0}</p>
+              </div>
+              <div>
+                <p style="font-size: 0.75rem; text-transform: uppercase; font-family: var(--font-sub); font-weight: 600; text-align: right;">Entry Fee</p>
+                <p style="font-size: 1.2rem; font-weight: 700; text-align: right;">${entryFee > 0 ? "₹" + entryFee : "FREE"}</p>
+              </div>
+            </div>
+            <a href="/tournament-details.html?id=${match.id}" class="btn btn-primary" style="margin-top: 15px; width: 100%;">View Match Details</a>
+          </div>`;
+        grid.innerHTML += matchCard;
+      });
+    }
+
+    // Process Dropdown Filter adjustments
+    function processFilters() {
+      const formatVal = document.getElementById("filter-format").value;
+      const feeVal = document.getElementById("filter-fee").value;
+
+      let filteredList = tournamentsCache;
+
+      // Filter by Game Mode
+      if (formatVal !== "ALL") {
+        filteredList = filteredList.filter(t => t.gameMode === formatVal);
+      }
+
+      // Filter by Price Structure
+      if (feeVal !== "ALL") {
+        if (feeVal === "FREE") {
+          filteredList = filteredList.filter(t => (t.entryFee === 0 || !t.entryFee));
+        } else {
+          filteredList = filteredList.filter(t => t.entryFee > 0);
+        }
+      }
+
+      renderTournamentsGrid(filteredList);
+    }
+
+    // Set Listeners and initialization
+    document.getElementById("filter-format").addEventListener("change", processFilters);
+    document.getElementById("filter-fee").addEventListener("change", processFilters);
+    
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      document.getElementById("filter-format").value = "ALL";
+      document.getElementById("filter-fee").value = "ALL";
+      renderTournamentsGrid(tournamentsCache);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(loadTournamentsFeed, 500);
+    });
+  </script>
+</body>
+</html>

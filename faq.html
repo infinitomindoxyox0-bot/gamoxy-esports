@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions - Esports Pro</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder loaded by main.js -->
+  <div id="header-placeholder"></div>
+
+  <!-- Main Accordion FAQ Container -->
+  <main style="padding: 60px 0; min-height: 80vh;">
+    <div class="container" style="max-width: 800px;">
+      
+      <!-- Page Header -->
+      <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="font-size: 2.5rem; color: var(--text-main); margin-bottom: 10px;">FREQUENTLY ASKED QUESTIONS</h1>
+        <p style="color: var(--text-muted);">Quickly resolve common queries regarding registration, payouts, rules, and support.</p>
+      </div>
+
+      <!-- FAQ Accordion List -->
+      <section style="display: flex; flex-direction: column; gap: 20px;">
+        
+        <!-- FAQ 1 -->
+        <div class="card faq-item" style="cursor: pointer; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); font-family: var(--font-sub); font-weight: 700;">HOW DO I ACQUIRE THE ROOM ID AND PASSWORD?</h3>
+            <span class="faq-icon" style="color: var(--primary); font-size: 1.5rem; font-weight: bold;">+</span>
+          </div>
+          <div class="faq-answer" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem;">
+            Once you register for a tournament, the Lobby Room ID and Password will display on the specific Match Details page exactly 15 minutes before the custom match is scheduled to start. We also push notifications to active dashboard screens.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="card faq-item" style="cursor: pointer; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); font-family: var(--font-sub); font-weight: 700;">WHAT ARE THE MINIMUM WITHDRAWAL LIMITS?</h3>
+            <span class="faq-icon" style="color: var(--primary); font-size: 1.5rem; font-weight: bold;">+</span>
+          </div>
+          <div class="faq-answer" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem;">
+            The minimum withdrawal amount is ₹50.00 INR. All payout transactions are directly transferred via UPI (Google Pay, PhonePe, Paytm, etc.) and typically reach your specified account within 1 to 12 hours after validation.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="card faq-item" style="cursor: pointer; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); font-family: var(--font-sub); font-weight: 700;">ARE PC EMULATOR PLAYERS ALLOWED TO PARTICIPATE?</h3>
+            <span class="faq-icon" style="color: var(--primary); font-size: 1.5rem; font-weight: bold;">+</span>
+          </div>
+          <div class="faq-answer" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem;">
+            To preserve fair play, PC emulator players are strictly barred from joining custom lobbies unless a match is specifically declared as an "Emulator Supported" room. Handheld mobile devices (iOS/Android) are standard.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="card faq-item" style="cursor: pointer; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); font-family: var(--font-sub); font-weight: 700;">WHAT IS THE PLATFORM PENALTY POLICY FOR CHEATING?</h3>
+            <span class="faq-icon" style="color: var(--primary); font-size: 1.5rem; font-weight: bold;">+</span>
+          </div>
+          <div class="faq-answer" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem;">
+            Any user caught deploying aimbots, wallhacks, custom crosshair scripts, or teaming in Solo match formats will face permanent account deletion. All accumulated wallet earnings on banned profiles are forfeited.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="card faq-item" style="cursor: pointer; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); font-family: var(--font-sub); font-weight: 700;">HOW DOES THE INVITATION REFERRAL BONUS OPERATE?</h3>
+            <span class="faq-icon" style="color: var(--primary); font-size: 1.5rem; font-weight: bold;">+</span>
+          </div>
+          <div class="faq-answer" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem;">
+            When a new player signs up using your unique referral code, they instantly receive ₹5.00 INR registration capital. Once their registration is confirmed, your wallet is credited with ₹10.00 INR referral reward.
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder loaded by main.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Firebase Configuration & Base Scripts -->
+  <script type="module" src="/assets/js/firebase-config.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+
+  <!-- Accordion Toggler script -->
+  <script>
+    function toggleFaq(element) {
+      const parent = element.parentElement;
+      const answer = parent.querySelector(".faq-answer");
+      const icon = parent.querySelector(".faq-icon");
+
+      const isVisible = answer.style.display === "block";
+
+      if (isVisible) {
+        answer.style.display = "none";
+        icon.textContent = "+";
+        parent.style.borderColor = "var(--border-color)";
+      } else {
+        answer.style.display = "block";
+        icon.textContent = "-";
+        parent.style.borderColor = "var(--primary)";
+      }
+    }
+  </script>
+</body>
+</html>

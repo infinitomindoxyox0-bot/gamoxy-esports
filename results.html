@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Match Results - Esports Pro</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder loaded by main.js -->
+  <div id="header-placeholder"></div>
+
+  <!-- Main Content Area -->
+  <main style="padding: 40px 0; min-height: 80vh;">
+    <div class="container">
+      
+      <!-- Page Title & Header Header -->
+      <div style="margin-bottom: 35px;">
+        <h1 style="font-size: 2.2rem; border-left: 5px solid var(--primary); padding-left: 15px;">MATCH RESULTS</h1>
+        <p style="color: var(--text-muted); margin-top: 5px;">Check past lobbies scoreboard standings, winner announcements, and leaderboard tallies.</p>
+      </div>
+
+      <!-- Results Selector Card -->
+      <section style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: start;">
+        
+        <!-- Left: Completed Tournaments Feed -->
+        <div class="card" style="padding: 20px;">
+          <h3 style="margin-bottom: 20px; font-size: 1.15rem; color: var(--text-main);">Completed Lobbies</h3>
+          <div style="display: flex; flex-direction: column; gap: 15px; max-height: 500px; overflow-y: auto;" id="completed-tournaments-list">
+            <!-- Loading Indicator -->
+            <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; padding: 20px;">
+              Searching finished tournament registries...
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Placements / Standings Details Ledger -->
+        <div class="card" id="results-standings-card">
+          <div id="no-result-selected" style="text-align: center; padding: 60px 20px;">
+            <svg width="48" height="48" fill="none" stroke="var(--text-muted)" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom: 15px; opacity: 0.5;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.063.854l-.517.575a.75.75 0 00-.18.497V13.5m-1.625-1.25L10 12l-.041-.02a.75.75 0 10-1.063.854l.517.575a.75.75 0 00.18.497V13.5m9 3.75a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 style="font-size: 1.25rem; color: var(--text-main);">Select a Completed Lobby</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Choose any past match on the left panel to inspect full score card tallies.</p>
+          </div>
+
+          <!-- Active Score Board Standings Panel (Hidden by default until selected) -->
+          <div id="result-standings-panel" style="display: none;">
+            <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px;">
+              <span class="badge badge-completed" id="res-header-mode" style="margin-bottom: 8px;">SOLO</span>
+              <h2 id="res-header-title" style="font-size: 1.5rem; color: var(--text-main);">MATCH TITLE</h2>
+              <p id="res-header-meta" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Map: BERMUDA | Completed On: TBD</p>
+            </div>
+
+            <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: var(--accent);">Scoreboard placements</h3>
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                  <tr style="border-bottom: 2px solid var(--border-color); color: var(--text-muted); font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; font-size: 0.85rem;">
+                    <th style="padding: 10px;">Rank</th>
+                    <th style="padding: 10px;">Player Name</th>
+                    <th style="padding: 10px;">Kills</th>
+                    <th style="padding: 10px; text-align: right;">Prize Won</th>
+                  </tr>
+                </thead>
+                <tbody id="standings-list-tbody">
+                  <!-- Standings elements injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder loaded by main.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Firebase Configuration & Base Scripts -->
+  <script type="module" src="/assets/js/firebase-config.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+
+  <!-- Results Dynamic Controller -->
+  <script type="module">
+    import { collection, getDocs, query, where, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Dynamic Loader for Finished lobbies list
+    async function loadCompletedTournaments() {
+      if (!window.db) {
+        setTimeout(loadCompletedTournaments, 250);
+        return;
+      }
+
+      const listContainer = document.getElementById("completed-tournaments-list");
+
+      try {
+        const q = query(collection(window.db, "tournaments"), where("status", "==", "completed"), orderBy("startTime", "desc"));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          listContainer.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 20px; font-size: 0.9rem;">No completed match records found on the ledger.</p>`;
+          return;
+        }
+
+        listContainer.innerHTML = "";
+        snapshot.forEach((snap) => {
+          const match = snap.data();
+          const matchId = snap.id;
+          const map = match.map || "BERMUDA";
+          
+          const card = `
+            <div class="card" style="padding: 15px; cursor: pointer; border-color: rgba(255,255,255,0.03); transition: var(--transition);" onclick="selectMatchResult('${matchId}')">
+              <span class="badge badge-completed" style="font-size: 0.7rem; margin-bottom: 5px;">${match.gameMode}</span>
+              <h4 style="font-size: 1rem; color: var(--text-main); line-height: 1.2;">${match.title}</h4>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Map: ${map}</p>
+            </div>`;
+          listContainer.innerHTML += card;
+        });
+
+      } catch (error) {
+        console.error("Failed querying finished rooms: ", error);
+        listContainer.innerHTML = `<p style="color: var(--danger); text-align: center; font-size: 0.85rem;">Error: ${error.message}</p>`;
+      }
+    }
+
+    // Dynamic Standings loader hook
+    window.selectMatchResult = async function(matchId) {
+      const emptyState = document.getElementById("no-result-selected");
+      const activePanel = document.getElementById("result-standings-panel");
+      const tbody = document.getElementById("standings-list-tbody");
+
+      emptyState.style.display = "none";
+      activePanel.style.display = "block";
+      
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 25px; color: var(--text-muted);">Fetching tournament placements scoreboard...</td></tr>`;
+
+      try {
+        // 1. Fetch Tournament details
+        const tDoc = await getDoc(doc(window.db, "tournaments", matchId));
+        if (tDoc.exists()) {
+          const tData = tDoc.data();
+          document.getElementById("res-header-mode").textContent = tData.gameMode;
+          document.getElementById("res-header-title").textContent = tData.title;
+          document.getElementById("res-header-meta").textContent = `Map: ${tData.map || "BERMUDA"} | Match Held: ${new Date(tData.startTime).toLocaleString()}`;
+        }
+
+        // 2. Fetch Placements Standings details
+        const resultsQuery = query(collection(window.db, "results"), where("matchId", "==", matchId));
+        const resultsSnap = await getDocs(resultsQuery);
+
+        if (resultsSnap.empty) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 25px; color: var(--text-muted);">Scorecard results for this lobby have not been published by the admin yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        const standings = resultsSnap.docs[0].data().standings || [];
+        
+        // Sort standings by Rank ASC
+        standings.sort((a, b) => parseInt(a.rank) - parseInt(b.rank));
+
+        standings.forEach((player) => {
+          const rankNum = player.rank;
+          let rankCol = `<span style="font-weight:700;">${rankNum}</span>`;
+          if (rankNum == 1) rankCol = `<span class="badge" style="background: rgba(255, 215, 0, 0.2); color: var(--accent); padding: 4px 8px;">BOOYAH!</span>`;
+          
+          const tr = `
+            <tr style="border-bottom: 1px solid var(--border-color); font-size: 0.9rem;">
+              <td style="padding: 12px 10px;">${rankCol}</td>
+              <td style="padding: 12px 10px; font-weight: 500; color: var(--text-main); text-transform: uppercase;">${player.username}</td>
+              <td style="padding: 12px 10px;">${player.kills || 0} Kills</td>
+              <td style="padding: 12px 10px; text-align: right; font-weight: 700; color: var(--accent);">₹${parseFloat(player.earnings || 0).toFixed(2)}</td>
+            </tr>`;
+          tbody.innerHTML += tr;
+        });
+
+      } catch (error) {
+        console.error("Scoreboard failure: ", error);
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--danger); padding: 15px;">Failed loading results standings: ${error.message}</td></tr>`;
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(loadCompletedTournaments, 500);
+    });
+  </script>
+</body>
+</html>

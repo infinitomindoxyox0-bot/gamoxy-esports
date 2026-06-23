@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Leaderboard - Esports Pro</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder loaded by main.js -->
+  <div id="header-placeholder"></div>
+
+  <!-- Leaderboard Main Content Section -->
+  <main style="padding: 40px 0; min-height: 80vh;">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <div style="margin-bottom: 35px; text-align: center;">
+        <span class="badge badge-upcoming" style="margin-bottom: 10px; font-size: 0.8rem; border-color: var(--accent); color: var(--accent);">HALL OF FAME</span>
+        <h1 style="font-size: 2.5rem; color: var(--text-main); font-weight: 900;">GLOBAL LEADERBOARD</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 5px auto 0;">Compete with the very best. Climb ranks, bag kills, and carve your name onto the Hall of Fame.</p>
+      </div>
+
+      <!-- Top 3 Podium Highlights -->
+      <section style="display: flex; gap: 20px; justify-content: center; align-items: flex-end; margin-bottom: 50px; flex-wrap: wrap;">
+        
+        <!-- Rank #2: Silver Medalist -->
+        <div class="card" style="width: 240px; text-align: center; order: 1; border-color: rgba(192, 192, 192, 0.4); padding: 20px;" id="podium-2">
+          <div style="position: relative; margin-bottom: 15px; display: inline-block;">
+            <span style="position: absolute; top: -10px; right: -10px; background: #c0c0c0; color: #000; font-weight: 900; font-size: 0.8rem; padding: 3px 8px; border-radius: 50%;">2</span>
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=SilverGamer" alt="Silver Medalist" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid #c0c0c0;" id="podium-img-2">
+          </div>
+          <h4 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 4px;" id="podium-name-2">GAMER_2</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-sub); text-transform: uppercase;">Winnings: <strong style="color: var(--accent);" id="podium-win-2">₹0.00</strong></p>
+        </div>
+
+        <!-- Rank #1: Gold Medalist (Featured Center) -->
+        <div class="card" style="width: 260px; text-align: center; order: 2; border-color: var(--accent); padding: 30px; box-shadow: 0 0 20px var(--accent-glow); transform: scale(1.05);" id="podium-1">
+          <div style="position: relative; margin-bottom: 15px; display: inline-block;">
+            <span style="position: absolute; top: -12px; right: -12px; background: var(--accent); color: #000; font-weight: 900; font-size: 0.9rem; padding: 4px 10px; border-radius: 50%; animation: pulse 1.5s infinite;">1</span>
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=GoldGamer" alt="Gold Medalist" style="width: 95px; height: 95px; border-radius: 50%; border: 3px solid var(--accent);" id="podium-img-1">
+          </div>
+          <h3 style="font-size: 1.35rem; color: var(--text-main); margin-bottom: 4px;" id="podium-name-1">CHAMPION_1</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; font-family: var(--font-sub); text-transform: uppercase;">Winnings: <strong style="color: var(--accent);" id="podium-win-1">₹0.00</strong></p>
+        </div>
+
+        <!-- Rank #3: Bronze Medalist -->
+        <div class="card" style="width: 240px; text-align: center; order: 3; border-color: rgba(205, 127, 50, 0.4); padding: 20px;" id="podium-3">
+          <div style="position: relative; margin-bottom: 15px; display: inline-block;">
+            <span style="position: absolute; top: -10px; right: -10px; background: #cd7f32; color: #000; font-weight: 900; font-size: 0.8rem; padding: 3px 8px; border-radius: 50%;">3</span>
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=BronzeGamer" alt="Bronze Medalist" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid #cd7f32;" id="podium-img-3">
+          </div>
+          <h4 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 4px;" id="podium-name-3">GAMER_3</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-sub); text-transform: uppercase;">Winnings: <strong style="color: var(--accent);" id="podium-win-3">₹0.00</strong></p>
+        </div>
+
+      </section>
+
+      <!-- Global Rank Placement Ledger Table -->
+      <section class="card">
+        <h3 style="margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 12px;">Top Placements Scorecard</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border-color); color: var(--text-muted); font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; font-size: 0.9rem;">
+                <th style="padding: 15px 10px;">Global Rank</th>
+                <th style="padding: 15px 10px;">Player</th>
+                <th style="padding: 15px 10px;">Kills Logged</th>
+                <th style="padding: 15px 10px;">Matches Played</th>
+                <th style="padding: 15px 10px; text-align: right;">Total Earnings</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-tbody">
+              <!-- Content elements dynamic injected via Javascript -->
+              <tr>
+                <td colspan="5" style="text-align: center; padding: 25px; color: var(--text-muted);">
+                  Polling platform user scores and rankings data...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder loaded by main.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Firebase Configuration & Base Scripts -->
+  <script type="module" src="/assets/js/firebase-config.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+
+  <!-- Leaderboard Loader Script -->
+  <script type="module">
+    import { collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    async function loadLeaderboard() {
+      if (!window.db) {
+        setTimeout(loadLeaderboard, 250);
+        return;
+      }
+
+      const tbody = document.getElementById("leaderboard-table-tbody");
+
+      try {
+        const q = query(collection(window.db, "users"), orderBy("totalWinnings", "desc"), limit(25));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 25px; color: var(--text-muted);">No recorded leaderboard entries yet. Enter match custom rooms to start ranking!</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        let rankCounter = 1;
+
+        snapshot.forEach((doc) => {
+          const user = doc.data();
+          const earnings = parseFloat(user.totalWinnings || 0);
+          const kills = parseInt(user.totalKills || 0);
+          const matches = parseInt(user.matchesPlayed || 0);
+          const avatar = user.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${doc.id}`;
+
+          // Update Top 3 Podium Cards dynamically
+          if (rankCounter <= 3) {
+            document.getElementById(`podium-name-${rankCounter}`).textContent = user.username.toUpperCase();
+            document.getElementById(`podium-win-${rankCounter}`).textContent = `₹${earnings.toFixed(2)}`;
+            document.getElementById(`podium-img-${rankCounter}`).src = avatar;
+          }
+
+          // Generate Table Row
+          let rankCol = `<span style="font-weight: 700;">#${rankCounter}</span>`;
+          if (rankCounter === 1) rankCol = `<span class="badge" style="background: rgba(255, 215, 0, 0.2); color: var(--accent); font-weight:900;">GOLD</span>`;
+          if (rankCounter === 2) rankCol = `<span class="badge" style="background: rgba(192, 192, 192, 0.2); color: #c0c0c0; font-weight:900;">SILVER</span>`;
+          if (rankCounter === 3) rankCol = `<span class="badge" style="background: rgba(205, 127, 50, 0.2); color: #cd7f32; font-weight:900;">BRONZE</span>`;
+
+          const tr = `
+            <tr style="border-bottom: 1px solid var(--border-color); font-size: 0.95rem;">
+              <td style="padding: 15px 10px;">${rankCol}</td>
+              <td style="padding: 15px 10px; display: flex; align-items: center; gap: 10px;">
+                <img src="${avatar}" style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-color);" alt="avatar">
+                <span style="font-weight: 500; text-transform: uppercase; color: var(--text-main);">${user.username}</span>
+              </td>
+              <td style="padding: 15px 10px;">${kills} Kills</td>
+              <td style="padding: 15px 10px;">${matches} Matches</td>
+              <td style="padding: 15px 10px; text-align: right; font-weight: 700; color: var(--accent);">₹${earnings.toFixed(2)}</td>
+            </tr>`;
+          tbody.innerHTML += tr;
+          
+          rankCounter++;
+        });
+
+      } catch (error) {
+        console.error("Leaderboard loading error: ", error);
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--danger); padding: 15px;">Failed loading rankings: ${error.message}</td></tr>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(loadLeaderboard, 500);
+    });
+  </script>
+</body>
+</html>
